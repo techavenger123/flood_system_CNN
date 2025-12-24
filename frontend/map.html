@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Flood Map</title>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+<body>
+<select id="state">
+  <option>Assam</option>
+  <option>Gujarat</option>
+</select>
+<button onclick="run()">Run</button>
+
+<div id="map" style="height:600px"></div>
+
+<script>
+const map = L.map('map').setView([26,91],6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+function run(){
+  fetch('/predict_state?state=' + document.getElementById("state").value,
+    {method:'POST'})
+  .then(r=>r.json())
+  .then(d=>{
+    d.forEach(p=>{
+      L.circle([p.lat,p.lon],{
+        radius:5000,
+        color:p.flood_probability>0.6?'red':'green'
+      }).addTo(map);
+    })
+  })
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Flood Risk Map</h2>
+<button onclick="run()">Check Assam</button>
+<pre id="out"></pre>
+
+<script>
+async function run(){
+  let res = await fetch("http://127.0.0.1:9000/predict_state?state=assam",{method:"POST"});
+  document.getElementById("out").innerText = JSON.stringify(await res.json(),null,2);
+}
+</script>
+</body>
+</html>

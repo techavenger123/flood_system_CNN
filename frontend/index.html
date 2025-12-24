@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Flood Prediction</title>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+<body>
+<h2>Flood Risk Map</h2>
+<div id="map" style="height:500px;"></div>
+
+<script>
+const map = L.map('map').setView([26.2, 91.7], 6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+map.on('click', async e => {
+  const res = await fetch(`/predict_location?lat=${e.latlng.lat}&lon=${e.latlng.lng}`, {method:'POST'});
+  const data = await res.json();
+  alert(`Flood Risk: ${data.risk}\nProbability: ${data.flood_probability}`);
+});
+</script>
+</body>
+</html>
